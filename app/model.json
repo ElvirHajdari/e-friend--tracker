@@ -99,6 +99,53 @@
                 ]
             },
             {
+                "id": "ActivityForm",
+                "title": "Activity",
+                "url": "/activity",
+                "formFieldList": [
+                    {
+                    "id": "name",
+                    "type": "text",
+                    "name": "ActivityName",
+                    "width": 2,
+                    "required": true
+                    },
+                    {
+                    "id": "date",
+                    "type": "date",
+                    "name": "Date",
+                    "width": 2
+                    },
+                    {
+                    "id": "location",
+                    "type": "autocomplete",
+                    "name": "Location",
+                    "url": "/location",
+                    "form": "LocationForm",
+                    "width": 2
+                    },
+                    {
+                    "id": "comment",
+                    "type": "text",
+                    "name": "Comments",
+                    "width": 2,
+                    "height": 4
+                    },
+                    {
+                    "type": "deleteButton",
+                    "name": "Delete"
+                    },
+                    {
+                    "type": "cancelButton",
+                    "name": "Cancel"
+                    },
+                    {
+                    "type": "okButton",
+                    "name": "Ok"
+                    }
+                ]
+            },
+            {
                 "id": "AddActivityForm",
                 "title": "Activity",
                 "url": "/friend/:friendKey/activity",
@@ -179,6 +226,13 @@
                         "icon": "fa-weixin",
                         "color": "wisteria",
                         "page": "groupspage"
+                    },
+                    {
+                        "type": "button",
+                        "name": "Activity",
+                        "icon": "fa-calendar",
+                        "color": "orange",
+                        "page": "activitiespage"
                     }
                 ]
             },
@@ -203,9 +257,43 @@
                         "color": "blue",
                         "search": true,
                         "url": "/friend",
-                        "form": {
-                            "form": "FriendForm"
-                        }
+                        "page": "frienddetailpage"
+                    }
+                ]
+            },
+            {
+                "id": "frienddetailpage",
+                "elementList": [
+                    {
+                    "type": "backbutton"
+                    },
+                    {
+                    "type": "button",
+                    "name": "EditFriend",
+                    "icon": "fa-user",
+                    "color": "green",
+                    "form": {
+                        "form": "FriendForm"
+                    }
+                    },
+                    {
+                    "type": "newButton",
+                    "name": "AddActivity",
+                    "icon": "fa-calendar",
+                    "color": "green",
+                    "form": {
+                        "form": "AddActivityForm"
+                    }
+                    },
+                    {
+                    "type": "list",
+                    "icon": "fa-calendar",
+                    "color": "orange",
+                    "search": true,
+                    "url": "/friend/:friendKey/activity",
+                    "form": {
+                        "form": "ActivityForm"
+                    }
                     }
                 ]
             },
@@ -258,9 +346,113 @@
                         "color": "blue",
                         "search": true,
                         "url": "/location",
+                        "page": "locationdetailpage"
+                    }
+                ]
+            },
+            {
+                "id": "locationdetailpage",
+                "elementList": [
+                    {
+                    "type": "backbutton"
+                    },
+                    {
+                    "type": "button",
+                    "name": "EditLocation",
+                    "icon": "fa-home",
+                    "color": "green",
+                    "form": {
+                        "form": "LocationForm"
+                    }
+                    },
+                    {
+                    "type": "list",
+                    "icon": "fa-calendar",
+                    "color": "orange",
+                    "search": true,
+                    "url": "/location/:locationKey/activity",
+                    "form": {
+                        "form": "ActivityForm"
+                    }
+                    }
+                ]
+            },
+            {
+            "id": "activitiespage",
+            "elementList": [
+                {
+                "type": "backbutton"
+                },
+                {
+                "type": "newButton",
+                "name": "NewActivity",
+                "icon": "fa-calendar",
+                "color": "green",
+                "form": {
+                    "form": "ActivityForm"
+                }
+                },
+                {
+                "type": "list",
+                "icon": "fa-calendar",
+                "color": "orange",
+                "search": true,
+                "url": "/activity",
+                "page": "activitydetailpage"
+                }
+            ]
+            },
+            {
+                "id": "ActivityForm",
+                "elementList":[
+                    {
+                        "type": "backbutton"
+                    },
+                    {
+                        "type": "newButton",
+                        "name": "NewActivity",
+                        "icon": "fa-calendar",
+                        "color": "green",
                         "form": {
-                            "form": "LocationForm"
+                            "form": "ActivityForm"
                         }
+                    },
+                    {
+                        "type": "list",
+                        "icon": "fa-calendar",
+                        "color": "orange",
+                        "search": true,
+                        "url": "/activity",
+                        "form": {
+                            "form": "ActivityForm"
+                        }
+                    }
+                ]   
+            },
+            {
+                "id": "activitydetailpage",
+                "elementList": [
+                    {
+                    "type": "backbutton"
+                    },
+                    {
+                    "type": "button",
+                    "name": "EditActivity",
+                    "icon": "fa-calendar",
+                    "color": "green",
+                    "form": {
+                        "form": "ActivityForm"
+                    }
+                    },
+                    {
+                    "type": "list",
+                    "icon": "fa-user",
+                    "color": "blue",
+                    "search": true,
+                    "url": "/activity/:activityKey/friend",
+                    "form": {
+                        "form": "FriendForm"
+                    }
                     }
                 ]
             }
